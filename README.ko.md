@@ -14,52 +14,63 @@
 
 ---
 
-모드는 SC4J 런타임이 불러오고 런처가 보여 주는 jar 하나입니다. 이 템플릿은 Maven Central의 SC4J 모드 플러그인으로 jar를 빌드하며, 로컬 엔진이 필요 없습니다.
+모드는 SC4J 런타임이 불러오고 런처가 목록에 보여 주는 jar 하나입니다. 이 템플릿은 Maven Central의 SC4J 모드 플러그인으로 SC4J 0.1.4에 맞춰 jar를 빌드하며, 로컬 엔진이 필요 없습니다.
+
+## 시작하기
+
+1. GitHub에서 "Use this template"을 누르고 새 저장소를 clone합니다.
+2. JDK 25를 설치합니다. Gradle은 Gradle 래퍼가 받아 옵니다.
+
+## 빌드와 실행
+
+명령은 PowerShell 기준입니다. Linux에서는 `./gradlew`를 씁니다.
+
+| 명령 | 결과 |
+|---|---|
+| `.\gradlew.bat build` | 모드 jar `build/libs/<id>.jar`를 빌드 |
+| `.\gradlew.bat run` | 모드를 창에서 실행: 한 색 바탕에 사각형 하나. Escape로 실행을 끝냄 |
+| `.\gradlew.bat run --args=--headless` | 헤드리스 러너 실행: `MOD: headless run of ...`를 로그에 남기고 종료 코드 0으로 끝남 |
+
+`run`은 `sc4jVersion`의 SC4J 런타임과 설치 폴더 `sc4j.install`의 사용자 데이터를 씁니다. `sc4j.install`이 없으면 `build/sc4j-run/`을 씁니다.
+
+## SC4J에 설치
+
+설치본은 [SC4J 릴리즈](https://github.com/fogofwarlabs/sc4j/releases) 페이지에 있는 SC4J 0.1 릴리즈의 `SC4J-<version>.zip`을 푼 폴더입니다.
+
+1. `.\gradlew.bat installMod "-Psc4j.install=<install>"`은 jar를 `<install>/mods/`에 복사합니다. `gradle.properties`에 `sc4j.install=<install>`(Windows 경로는 슬래시로)을 두면 `.\gradlew.bat installMod`만으로 됩니다.
+2. `<install>\launcher\bin\sc4j-launcher.bat --list`는 모드를 `READY`로 보여 줍니다.
+3. `<install>\SC4J.exe`를 시작하고 "My Mod"를 실행합니다.
+
+## 내 모드로 만들기
+
+| 항목 | 위치 |
+|---|---|
+| 모드 id: 소문자와 숫자 묶음을 하이픈 하나로 이은 고유한 이름. jar는 `<id>.jar` | `sc4j-mod.json`의 `id` |
+| 런처에 보이는 이름 | `sc4j-mod.json`의 `name` |
+| 패키지와 진입 클래스 | 폴더 `src/main/java/com/example/mymod/`, `package` 줄, `sc4j-mod.json`의 `entry` |
+| 프로젝트 이름 | `settings.gradle`의 `rootProject.name` |
+| 모드 버전 | `gradle.properties`의 `version` |
+| 라이선스 | `LICENSE`. jar의 `META-INF/`에 들어감 |
 
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
-| `src/main/java/com/example/mymod/MyMod.java` | 진입 클래스: 로그 한 줄을 남기는 헤드리스 러너와 첫 화면 |
-| `src/main/java/com/example/mymod/FirstScene.java` | 화면: 한 색과 사각형 하나. Escape로 실행을 끝냅니다 |
-| `src/main/resources/sc4j-mod.json` | 매니페스트. 플러그인이 jar의 사본에 `version`과 `engine`을 넣습니다 |
-| `build.gradle` | 모드 플러그인 |
+| `src/main/java/com/example/mymod/MyMod.java` | 진입 클래스: 헤드리스 러너와 첫 화면을 등록 |
+| `src/main/java/com/example/mymod/FirstScene.java` | 첫 화면 |
+| `src/main/resources/sc4j-mod.json` | 매니페스트. 플러그인이 jar의 사본에 `version`과 `engine`을 넣음 |
+| `build.gradle` | 모드 플러그인 적용 |
 | `settings.gradle` | Maven Central, 플러그인 버전, 프로젝트 이름 |
-| `gradle.properties` | 모드 버전 `version`, SC4J 버전 `sc4jVersion`, 설치본 `sc4j.install` |
-| `.github/workflows/ci.yml` | 푸시와 풀 리퀘스트마다 빌드와 헤드리스 실행 |
-| `.github/workflows/release.yml` | 태그 `v<version>`마다 jar와 체크섬을 담은 GitHub 릴리즈 |
-
-## 내 모드로 만들기
-
-GitHub에서 "Use this template"을 누른 뒤 다음을 바꿉니다.
-
-| 항목 | 위치 |
-|---|---|
-| 모드 id: 소문자와 숫자 묶음을 하이픈 하나로 이은 고유한 이름. jar는 `<id>.jar` | `sc4j-mod.json`의 `id` |
-| 프로젝트 이름 | `settings.gradle`의 `rootProject.name` |
-| 패키지와 진입 클래스 | 폴더 `src/main/java/com/example/mymod/`, `package` 줄, `sc4j-mod.json`의 `entry` |
-| 런처에 보이는 이름 | `sc4j-mod.json`의 `name` |
-| 모드 버전 | `gradle.properties`의 `version` |
-| 라이선스 | `LICENSE`. jar의 `META-INF/`에 들어갑니다 |
-
-## 빌드, 실행, 설치
-
-JDK 25가 필요하며, Gradle 래퍼가 Gradle을 받아 옵니다. 명령은 PowerShell 기준입니다(Linux에서는 `./gradlew`).
-
-| 명령 | 결과 |
-|---|---|
-| `.\gradlew.bat build` | 컴파일하고 `build/libs/<id>.jar`를 빌드 |
-| `.\gradlew.bat run` | `sc4jVersion`의 SC4J 런타임으로 jar를 창에서 실행 |
-| `.\gradlew.bat run --args=--headless` | 헤드리스 러너 실행. 종료 코드 0으로 끝남 |
-| `.\gradlew.bat installMod -Psc4j.install=<install>` | jar를 `<install>/mods/`에 복사 |
-
-설치본은 [SC4J 릴리즈](https://github.com/fogofwarlabs/sc4j/releases)의 `SC4J-<version>.zip`을 푼 폴더입니다. 그 폴더에서 `SC4J.exe --list`는 모드를 `READY`로 보여 주고, 런처가 모드를 시작합니다. `gradle.properties`의 `sc4j.install=<install>`(Windows 경로는 슬래시로)은 `-Psc4j.install`을 대신하며, 이때 `run`은 설치본의 사용자 데이터를, 없으면 `build/sc4j-run/`을 씁니다.
+| `gradle.properties` | 모드 버전 `version`, SC4J 버전 `sc4jVersion`, 설치 폴더 `sc4j.install` |
+| `.github/workflows/ci.yml` | push와 풀 리퀘스트마다 빌드하고 헤드리스로 실행 |
+| `.github/workflows/release.yml` | 태그 `v<version>`의 GitHub 릴리즈를 만듦 |
 
 ## 릴리즈
 
 1. `gradle.properties`의 `version`을 정하고 커밋합니다.
-2. 태그 `v<version>`을 push합니다(`git tag v1.0.0`, `git push origin v1.0.0`). 워크플로 `release.yml`이 jar를 빌드하고 `<id>.jar`와 `<id>.jar.sha256`을 담은 GitHub 릴리즈를 만듭니다. 플레이어는 런처에서 저장소 이름 `owner/name`으로 최신 릴리즈를 설치합니다.
-3. 런처의 모드 목록에 올리려면 [`fogofwarlabs/sc4j-mods`](https://github.com/fogofwarlabs/sc4j-mods)에 `mods.json`에 `{"name": "...", "repository": "owner/name", "description": "..."}`를 추가하는 풀 리퀘스트를 엽니다.
+2. 태그 `v<version>`을 push합니다: `git tag v1.0.0`, `git push origin v1.0.0`. 워크플로 `release.yml`이 태그가 `version`과 맞는지 확인하고, jar를 빌드하고, `<id>.jar`와 `<id>.jar.sha256`을 담은 GitHub 릴리즈를 만듭니다.
+3. 플레이어는 런처에서 저장소 이름 `owner/name`으로 최신 릴리즈를 설치합니다.
+4. 런처의 모드 카탈로그에 올리려면 [`fogofwarlabs/sc4j-mods`](https://github.com/fogofwarlabs/sc4j-mods)에 `mods.json` 항목을 더하는 풀 리퀘스트를 엽니다: `{"name": {"en": "My Mod"}, "repository": "owner/name", "description": {"en": "..."}}`.
 
 ## 문서
 
