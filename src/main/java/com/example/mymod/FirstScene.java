@@ -10,8 +10,8 @@ import org.fogofwarlabs.sc4j.engine.client.render.Canvas;
  * Draws the first scene of the client: a background colour with a square in the middle. Escape asks the client to end.
  */
 final class FirstScene implements ClientScene {
-    private static final int BACKGROUND = 0xFF204060;
-    private static final int SQUARE = 0xFFE0A030;
+    private static final int BACKGROUND = 0x204060FF;
+    private static final int SQUARE = 0xE0A030FF;
     private static final float SQUARE_SIZE = 128;
 
     private final SceneClient client;

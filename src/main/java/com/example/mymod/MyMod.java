@@ -13,6 +13,13 @@ public final class MyMod implements Mod {
     private Logger logger;
 
     /**
+     * Creates a {@link MyMod} instance; the runtime creates it through the manifest's entry.
+     */
+    public MyMod() {
+        this.logger = null;
+    }
+
+    /**
      * Opens and validates what the mod needs, such as external data and its version.
      *
      * @param context the settings, storage, logger and paths of the run
