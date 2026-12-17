@@ -7,7 +7,7 @@ import org.fogofwarlabs.sc4j.engine.client.input.Key;
 import org.fogofwarlabs.sc4j.engine.client.render.Canvas;
 
 /**
- * The first screen: one colour (0xAARRGGBB) with a square in the middle; Escape ends the run.
+ * Draws the first scene of the client: a background colour with a square in the middle. Escape asks the client to end.
  */
 final class FirstScene implements ClientScene {
     private static final int BACKGROUND = 0xFF204060;
