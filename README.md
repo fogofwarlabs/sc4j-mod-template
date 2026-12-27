@@ -14,7 +14,7 @@
 
 ---
 
-A mod is one jar that the SC4J runtime loads and the launcher lists. This template builds it against SC4J 0.1.4 with the SC4J mod plugin from Maven Central; no local engine is needed.
+A mod is one jar that the SC4J runtime loads and the launcher lists. This template builds it against SC4J 0.4.0 with the SC4J mod plugin from Maven Central; no local engine is needed.
 
 ## Get started
 
@@ -23,19 +23,19 @@ A mod is one jar that the SC4J runtime loads and the launcher lists. This templa
 
 ## Build and run
 
-The commands are for PowerShell; on Linux use `./gradlew`.
+The commands are for PowerShell; on Linux and macOS use `./gradlew`.
 
 | Command | Result |
 |---|---|
 | `.\gradlew.bat build` | builds the mod jar `build/libs/<id>.jar` |
 | `.\gradlew.bat run` | runs the mod in a window: a square on one colour; Escape ends the run |
-| `.\gradlew.bat run --args=--headless` | runs the headless runner: logs `MOD: headless run of ...` and exits with code 0 |
+| `.\gradlew.bat run --args="--task hello"` | runs the headless task `hello`: logs `MOD: headless run of ...` and exits with code 0 |
 
 `run` uses the SC4J runtime of `sc4jVersion` and the user data of the install folder `sc4j.install`, or of `build/sc4j-run/` when it is not set.
 
 ## Install into SC4J
 
-An install is the folder of an unpacked `SC4J-<version>.zip` from an SC4J 0.1 release on the [SC4J releases](https://github.com/fogofwarlabs/sc4j/releases) page.
+An install is the folder of an unpacked `SC4J-<version>.zip` from an SC4J 0.4 release on the [SC4J releases](https://github.com/fogofwarlabs/sc4j/releases) page.
 
 1. `.\gradlew.bat installMod "-Psc4j.install=<install>"` copies the jar into `<install>/mods/`. With `sc4j.install=<install>` in `gradle.properties` (Windows path with forward slashes), `.\gradlew.bat installMod` is enough.
 2. `<install>\launcher\bin\sc4j-launcher.bat --list` lists the mod as `READY`.
@@ -56,7 +56,7 @@ An install is the folder of an unpacked `SC4J-<version>.zip` from an SC4J 0.1 re
 
 | File | Content |
 |---|---|
-| `src/main/java/com/example/mymod/MyMod.java` | entry class: registers the headless runner and the first screen |
+| `src/main/java/com/example/mymod/MyMod.java` | entry class: registers the headless task `hello` and the first screen |
 | `src/main/java/com/example/mymod/FirstScene.java` | first screen |
 | `src/main/resources/sc4j-mod.json` | manifest; the plugin adds `version` and `engine` to the jar's copy |
 | `build.gradle` | applies the mod plugin |

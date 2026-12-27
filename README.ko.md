@@ -14,7 +14,7 @@
 
 ---
 
-모드는 SC4J 런타임이 불러오고 런처가 목록에 보여 주는 jar 하나입니다. 이 템플릿은 Maven Central의 SC4J 모드 플러그인으로 SC4J 0.1.4에 맞춰 jar를 빌드하며, 로컬 엔진이 필요 없습니다.
+모드는 SC4J 런타임이 불러오고 런처가 목록에 보여 주는 jar 하나입니다. 이 템플릿은 Maven Central의 SC4J 모드 플러그인으로 SC4J 0.4.0에 맞춰 jar를 빌드하며, 로컬 엔진이 필요 없습니다.
 
 ## 시작하기
 
@@ -23,19 +23,19 @@
 
 ## 빌드와 실행
 
-명령은 PowerShell 기준입니다. Linux에서는 `./gradlew`를 씁니다.
+명령은 PowerShell 기준입니다. Linux와 macOS에서는 `./gradlew`를 씁니다.
 
 | 명령 | 결과 |
 |---|---|
 | `.\gradlew.bat build` | 모드 jar `build/libs/<id>.jar`를 빌드 |
 | `.\gradlew.bat run` | 모드를 창에서 실행: 한 색 바탕에 사각형 하나. Escape로 실행을 끝냄 |
-| `.\gradlew.bat run --args=--headless` | 헤드리스 러너 실행: `MOD: headless run of ...`를 로그에 남기고 종료 코드 0으로 끝남 |
+| `.\gradlew.bat run --args="--task hello"` | 헤드리스 작업 `hello` 실행: `MOD: headless run of ...`를 로그에 남기고 종료 코드 0으로 끝남 |
 
 `run`은 `sc4jVersion`의 SC4J 런타임과 설치 폴더 `sc4j.install`의 사용자 데이터를 씁니다. `sc4j.install`이 없으면 `build/sc4j-run/`을 씁니다.
 
 ## SC4J에 설치
 
-설치본은 [SC4J 릴리즈](https://github.com/fogofwarlabs/sc4j/releases) 페이지에 있는 SC4J 0.1 릴리즈의 `SC4J-<version>.zip`을 푼 폴더입니다.
+설치본은 [SC4J 릴리즈](https://github.com/fogofwarlabs/sc4j/releases) 페이지에 있는 SC4J 0.4 릴리즈의 `SC4J-<version>.zip`을 푼 폴더입니다.
 
 1. `.\gradlew.bat installMod "-Psc4j.install=<install>"`은 jar를 `<install>/mods/`에 복사합니다. `gradle.properties`에 `sc4j.install=<install>`(Windows 경로는 슬래시로)을 두면 `.\gradlew.bat installMod`만으로 됩니다.
 2. `<install>\launcher\bin\sc4j-launcher.bat --list`는 모드를 `READY`로 보여 줍니다.
@@ -56,7 +56,7 @@
 
 | 파일 | 내용 |
 |---|---|
-| `src/main/java/com/example/mymod/MyMod.java` | 진입 클래스: 헤드리스 러너와 첫 화면을 등록 |
+| `src/main/java/com/example/mymod/MyMod.java` | 진입 클래스: 헤드리스 작업 `hello`와 첫 화면을 등록 |
 | `src/main/java/com/example/mymod/FirstScene.java` | 첫 화면 |
 | `src/main/resources/sc4j-mod.json` | 매니페스트. 플러그인이 jar의 사본에 `version`과 `engine`을 넣음 |
 | `build.gradle` | 모드 플러그인 적용 |

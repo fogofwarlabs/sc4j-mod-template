@@ -10,7 +10,6 @@ permissions:
 jobs:
   release:
     name: release
-    # The engine client ships FFmpeg natives for windows-x86_64 only.
     runs-on: windows-latest
     timeout-minutes: 30
     defaults:
@@ -31,7 +30,7 @@ jobs:
       - name: Set up the JDK
         uses: actions/setup-java@v6
         with:
-          distribution: temurin
+          distribution: microsoft
           java-version: 25
 
       - name: Set up Gradle
