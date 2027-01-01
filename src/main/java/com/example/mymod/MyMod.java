@@ -24,7 +24,7 @@ public final class MyMod implements Mod {
     public void load(ModContext context, ModRegistration registration) {
         Logger log = context.getLogger();
 
-        registration.registerHeadlessTask(new HeadlessTask() {
+        registration.registerTask(new ModTask() {
             @Override
             public String getName() {
                 return "hello";

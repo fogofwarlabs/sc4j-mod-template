@@ -14,7 +14,7 @@
 
 ---
 
-A mod is one jar that the SC4J runtime loads and the launcher lists. This template builds it against SC4J 0.4.0 with the SC4J mod plugin from Maven Central; no local engine is needed.
+A mod is one jar that the SC4J runtime loads and the launcher lists. This template builds it against SC4J 0.5.0 with the SC4J mod plugin from Maven Central; no local engine is needed.
 
 ## Get started
 
@@ -35,7 +35,7 @@ The commands are for PowerShell; on Linux and macOS use `./gradlew`.
 
 ## Install into SC4J
 
-An install is the folder of an unpacked `SC4J-<version>.zip` from an SC4J 0.4 release on the [SC4J releases](https://github.com/fogofwarlabs/sc4j/releases) page.
+An install is the folder of an unpacked `SC4J-<version>.zip` from an SC4J 0.5 release on the [SC4J releases](https://github.com/fogofwarlabs/sc4j/releases) page.
 
 1. `.\gradlew.bat installMod "-Psc4j.install=<install>"` copies the jar into `<install>/mods/`. With `sc4j.install=<install>` in `gradle.properties` (Windows path with forward slashes), `.\gradlew.bat installMod` is enough.
 2. `<install>\launcher\bin\sc4j-launcher.bat --list` lists the mod as `READY`.

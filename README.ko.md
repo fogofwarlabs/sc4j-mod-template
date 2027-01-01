@@ -14,7 +14,7 @@
 
 ---
 
-모드는 SC4J 런타임이 불러오고 런처가 목록에 보여 주는 jar 하나입니다. 이 템플릿은 Maven Central의 SC4J 모드 플러그인으로 SC4J 0.4.0에 맞춰 jar를 빌드하며, 로컬 엔진이 필요 없습니다.
+모드는 SC4J 런타임이 불러오고 런처가 목록에 보여 주는 jar 하나입니다. 이 템플릿은 Maven Central의 SC4J 모드 플러그인으로 SC4J 0.5.0에 맞춰 jar를 빌드하며, 로컬 엔진이 필요 없습니다.
 
 ## 시작하기
 
@@ -35,7 +35,7 @@
 
 ## SC4J에 설치
 
-설치본은 [SC4J 릴리즈](https://github.com/fogofwarlabs/sc4j/releases) 페이지에 있는 SC4J 0.4 릴리즈의 `SC4J-<version>.zip`을 푼 폴더입니다.
+설치본은 [SC4J 릴리즈](https://github.com/fogofwarlabs/sc4j/releases) 페이지에 있는 SC4J 0.5 릴리즈의 `SC4J-<version>.zip`을 푼 폴더입니다.
 
 1. `.\gradlew.bat installMod "-Psc4j.install=<install>"`은 jar를 `<install>/mods/`에 복사합니다. `gradle.properties`에 `sc4j.install=<install>`(Windows 경로는 슬래시로)을 두면 `.\gradlew.bat installMod`만으로 됩니다.
 2. `<install>\launcher\bin\sc4j-launcher.bat --list`는 모드를 `READY`로 보여 줍니다.
